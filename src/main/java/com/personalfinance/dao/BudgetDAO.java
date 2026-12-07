@@ -55,5 +55,14 @@ public class BudgetDAO {
     }
     public boolean deleteBudget(int id){
         String sql = "DELETE FROM budgets WHERE id ?";
-        
-    })
+        try(Connection connection = DatabasesConnection.getConnection();
+                PreparedStatement statement = connection.PreparedStatement(sql)){
+            statement.setInt(1, id);
+            return statementexecuteUpdate()>0;
+        }catch(SQLException e){
+            System.out.println("ERROR DELETING budget: " + e.getMessage());
+            return false; 
+        }
+    }
+}    
+    
