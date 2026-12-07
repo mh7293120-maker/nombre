@@ -4,14 +4,19 @@
 
 package com.mycompany.personalfinancemanager;
 import com.personalfinance.database.DatabaseConnection;
-/**
- *
- * @author marti
- */
-public class PersonalFinanceManager {
+import com.personalfinance.view.LoginFrame;
+import javax.swing.SwingUtilities;
+
+
+public class Main {
 
     public static void main(String[] args) {
-        
-DatabaseConnection.initializeDatabase();
+
+        DatabaseConnection.initializeDatabase();
+
+        SwingUtilities.invokeLater(() -> {
+            LoginFrame login = new LoginFrame();
+            login.setVisible(true);
+        });
     }
 }
